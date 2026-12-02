@@ -1,0 +1,42 @@
+import json,sys
+sys.path.insert(0,'/home/claude/work')
+from playwright.sync_api import sync_playwright
+from pw import setup
+state={"onboarded":True,"view":"car","profile":{"name":"عبدالله","handle":"mohtawa_studio","niche":"صناعة المحتوى","audience":"أصحاب المشاريع","problem":"","result":"","offer":"","keyword":"","context":"","auto":{}}}
+def car(pg,topic,kind,tpl,src):
+    pg.click('[data-act=nav][data-val=car]'); pg.wait_for_timeout(700)
+    pg.get_by_text(tpl,exact=True).first.click(); pg.wait_for_timeout(300)
+    pg.locator('main input, main textarea').nth(0).fill(topic)
+    pg.get_by_text(kind,exact=True).first.click()
+    pg.get_by_text('اكتبه لي كاملاً').click(); pg.wait_for_timeout(600)
+    if not pg.locator('#ai-paste').is_visible(): pg.get_by_text('أو الصقه يدوياً').click(); pg.wait_for_timeout(300)
+    pg.fill('#ai-paste', open(src).read())
+    pg.click('[data-act=aiImport]'); pg.wait_for_timeout(1500)
+def reel(pg,style,src):
+    pg.click('[data-act=nav][data-val=video]'); pg.wait_for_timeout(700)
+    pg.get_by_text(style,exact=True).first.click(); pg.wait_for_timeout(500)
+    pg.get_by_text('لون',exact=True).first.click(); pg.wait_for_timeout(400)
+    ta=pg.locator('main textarea').nth(0); ta.fill(open(src).read()); ta.dispatch_event('input'); pg.wait_for_timeout(1500)
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    ctx=b.new_context(viewport={'width':405,'height':720})
+    ctx.add_init_script("if(!localStorage.getItem('content_studio_v1'))localStorage.setItem('content_studio_v1',%s)"%json.dumps(json.dumps(state)))
+    pg=ctx.new_page(); setup(pg)
+    pg.goto('file:///home/claude/work/tool.html'); pg.wait_for_timeout(1000)
+    car(pg,'اكتب منشورك الجاي في 15 دقيقة','خطوات','كلاسيك','d14/src/c1.txt')
+    pg.click('[data-act=newCar]'); pg.wait_for_timeout(1000)
+    car(pg,'أخطاء تخلي الناس تسحب الريل','أخطاء','أسود ونص فقط','d14/src/c2.txt')
+    pg.click('[data-act=newCar]'); pg.wait_for_timeout(1000)
+    reel(pg,'قائمة تتكشّف','d14/src/r5.txt')
+    pg.click('[data-act=newReel]'); pg.wait_for_timeout(1000)
+    reel(pg,'خطأ وصح','d14/src/r2.txt')
+    pg.click('[data-act=newReel]'); pg.wait_for_timeout(1000)
+    car(pg,'أشياء ما تحتاجها مع ستوديو المحتوى','نصائح','ملاحظات','d14/src/c4.txt')
+    pg.click('[data-act=newCar]'); pg.wait_for_timeout(1000)
+    pg.click('[data-act=nav][data-val=proj]'); pg.wait_for_timeout(1200)
+    pg.screenshot(path='d14/p0.png')
+    print(pg.evaluate("document.querySelector('main').innerText.slice(0,700)"))
+    S=json.loads(pg.evaluate("localStorage.getItem('content_studio_v1')"))
+    print(len(json.dumps(S)), [ (x['kind'],x['title'], bool(x.get('thumb'))) for x in S['projects']])
+    open('d14/state_r4.json','w').write(json.dumps(S,ensure_ascii=False))
+    b.close()
