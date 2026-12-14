@@ -1,5 +1,5 @@
 # Free lead magnets for mohtawa_studio (comment keyword -> DM with PDF link). Gulf dialect, README writing rules.
-LINK='lp.abdullahb.com/content-studio'
+LINK='abdullahb.com/studio'
 PLAN={
  'key':'خطة','file':'خطة-محتوى-30-يوم','title':'خطة محتوى 30 يوم','sub':'لأصحاب المشاريع واللي يقدمون خدمة، تنشر منها كل يوم بدون ما تحتار',
  'intro':['كل يوم فيه فكرة، صيغة (ريل أو كاروسيل أو ستوري)، وأول جملة تبدأ فيها.','غيّر الكلمات بين [القوسين] على مجالك، وانشر.','الأسبوع الأول يبني ثقة، الثاني يوضّح خبرتك، الثالث يجاوب الاعتراضات، والرابع يبيع.'],

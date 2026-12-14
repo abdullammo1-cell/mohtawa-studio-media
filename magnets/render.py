@@ -31,14 +31,14 @@ h2{font-size:28px;font-weight:900;margin-bottom:18px}h2 span{color:#2563eb}
 .cta h2{color:#fff;font-size:36px;line-height:1.35}.cta p{font-size:19px;line-height:1.75;margin-top:10px}
 .cta ul{margin-top:14px}.cta li{font-size:18px;line-height:1.8;list-style:none}.cta li:before{content:'✓ ';font-weight:900}
 .price{background:#fff;color:#0b1630;border-radius:16px;padding:16px;margin-top:20px;font-size:18px;line-height:1.7;font-weight:700}
-.link{margin-top:16px;font-size:20px;font-weight:900;direction:ltr;text-align:center;background:#0b1630;border-radius:12px;padding:12px}
+.link{display:block;color:#fff;text-decoration:none;margin-top:16px;font-size:20px;font-weight:900;direction:ltr;text-align:center;background:#0b1630;border-radius:12px;padding:12px}
 """
 def cover(tag,t1,t2,sub): return f"<div class='pg cover'><div class=tag>{e(tag)}</div><h1>{e(t1)} <span>{e(t2)}</span></h1><p>{e(sub)}</p><div class=brand>@mohtawa_studio</div></div>"
 def cta(line):
     return f"""<div class='pg cta'><h2>تريد هذا كله يطلع لك جاهز؟</h2><p>{e(line)}</p>
 <ul><li>خطة 30 يوم بضغطة</li><li>100 هوك جاهز</li><li>100 فكرة محتوى جاهزة</li><li>صانع ريلز وكاروسيل بدون برامج تصميم</li><li>بايو وكابشن جاهزين من معلوماتك</li></ul>
 <div class=price><bdi dir=ltr>$50</bdi> لأول 100 شخص، بعدها <bdi dir=ltr>$97</bdi><br>تدفع مرة وحدة، بدون اشتراك شهري، ومعاه حقوق إعادة البيع</div>
-<div class=link>{LINK}</div><div class=brand style='color:#dbeafe'>@mohtawa_studio</div></div>"""
+<a class=link href='https://{LINK}'>{LINK} ←</a><div style='text-align:center;margin-top:8px;font-size:14px;color:#dbeafe'>اضغط على الرابط</div><div class=brand style='color:#dbeafe'>@mohtawa_studio</div></div>"""
 def doc_plan():
     P=PLAN; out=[cover('مجاناً من ستوديو المحتوى','خطة محتوى','30 يوم',P['sub'])]
     out.append("<div class=pg><h2>كيف تستخدم <span>الخطة</span></h2><div class=intro>"+''.join(f'<p>{e(x)}</p>' for x in P['intro'])+"<p>الصيغ: <b class=br>ريل</b> فيديو قصير، <b class=br>كاروسيل</b> شرائح، <b class=br>ستوري</b> تفاعل يومي.</p></div><div class=brand>@mohtawa_studio</div></div>")
