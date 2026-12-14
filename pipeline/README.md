@@ -4,14 +4,14 @@
 Why: real Instagram numbers (Meta connector, ads_get_ig_media) for mohtawa_studio's first 197 posts (2026-11-21 to 12-13): 85 likes, 20 comments, all comments on 8 reels, 0 comments on 77 carousels, almost 0 likes per post after 2026-11-29. GHL insights always show 0 and are useless. On both of Abdullah's accounts, comments only came from posts that give something free right away ("100 هوك جاهز", "اكتب عاطفي يصلك الملف"). The 55 people who got the ستوديو link in DMs (2026-11-24 to 12-13) came through his personal IG/FB, not mohtawa_studio. Abdullah's decisions (2026-12-14): mohtawa_studio only (do not post to his personal accounts); free-magnet CTAs with a comment->DM automation he runs in Meta Business Suite.
 
 1. Real stats every run: page through mcp__Meta_Ads__ads_get_ig_media (ad_account_id 1721627952920040, ig_account_id 17841438183385286, limit 25, follow next_cursor) and save likes/comments per post to pipeline/stats/ig_media_<date>.json. Repeat what got comments, drop what got none. Never use GHL insights.
-2. Daily output: 5 posts = 4 reels + 1 carousel (carousels got 0 comments in 77 posts; volume was not the problem, quality and CTA were). Times (UTC): reels 07:00, 10:00, 15:00, 17:00 | carousel 12:00.
-3. Reel mix: 07:00 tool demo (ستوديو CTA, keeps the sales end card) | 10:00 magnet teaser: show a real piece of a free file (e.g. 5 of the 50 hooks, 1 week of the 30-day plan, 2 DM replies) then the magnet CTA | 15:00 محادثة (chat) | 17:00 قائمة تتكشّف (best slot). Drop هوك ثابت one-liners (weakest format). Hooks must promise something concrete they get (template, list, ready file), not general advice.
-4. CTA: pipeline/magnets.json. While "live" is false, every post keeps the ستوديو CTA. When "live" is true: 07:00 demo keeps ستوديو; the other 3 reels and the carousel use a magnet CTA (rotate هوك / خطة / بيع, match the topic), in caption + voiceover + carousel last slide. Magnet reels: assemble with endcard=false (6th spec element) so the reel ends on the CTA, not the sales card.
+2. Daily output: 10 posts a day (Abdullah, 2026-12-14: keep 10) = 6 reels + 4 carousels, same times as below (reels 07:00, 10:00, 13:30, 15:00, 17:00, 20:00 | carousels 08:30, 12:00, 16:00, 18:30).
+3. Reel mix: 07:00 tool demo (ستوديو CTA, keeps the sales end card) | 10:00 magnet teaser: show a real piece of a free file (e.g. 5 of the 50 hooks, 1 week of the 30-day plan, 2 DM replies) then the magnet CTA | 13:30 محادثة | 15:00 second demo or list | 17:00 قائمة تتكشّف (best slot) | 20:00 second magnet teaser (replaces هوك ثابت one-liners, the weakest format). Carousels got 0 comments in 77 posts: make each one a useful, save-worthy piece (steps, templates, a slice of a free file) that ends on a magnet CTA. Hooks must promise something concrete people get, not general advice.
+4. CTA: pipeline/magnets.json. While "live" is false, every post keeps the ستوديو CTA. When "live" is true: the 07:00 demo (and a 15:00 demo if any) keeps ستوديو; every other reel and all 4 carousels use a magnet CTA (rotate هوك / خطة / بيع, match the topic), in caption + voiceover + carousel last slide. Magnet reels: assemble with endcard=false (6th spec element) so the reel ends on the CTA, not the sales card.
 5. Flip "live" to true only after Abdullah confirms the Meta Business Suite automations (keywords هوك, خطة, بيع, ستوديو on mohtawa_studio comments -> DM text in magnets.json) are running.
 6. Free files: magnets/ (content.py + render.py -> out/*.pdf), uploaded to Drive folder "mohtawa_studio - ملفات مجانية" (1iLfKg6PLdyEhgZyDq1ZumRKSpf4KBV1u), shared anyone-with-link. A new magnet = add it to content.py, render, upload, add to magnets.json, and ask Abdullah to add its keyword automation.
 
 
-> (Superseded by STRATEGY v2 from day 2026-12-17.) Abdullah's decision on 2026-11-28 (in chat): 10 posts a day (6 reels + 4 carousels) and voice from the Mac TTS worker (step 5).
+> Abdullah's decision on 2026-11-28 (in chat): 10 posts a day (6 reels + 4 carousels) and voice from the Mac TTS worker (step 5).
 > This replaces "5 reels + 3 carousels", "8 posts" and "AI Studio, 5 blocks" in the scheduled task's prompt until he updates that prompt.
 
 ## Cloud-only mode (no Mac needed), from 2026-11-28
@@ -20,7 +20,7 @@ Why: real Instagram numbers (Meta connector, ads_get_ig_media) for mohtawa_studi
 - GHL: use the cloud GHL connector (mcp__GHL__execute_operation, operationId create-post, locationId iYGn4djhrRTKKK1clEHB), same accountIds / userId / media format as below. Describe the operation first.
 - No copy to the Mac Desktop in cloud mode; the repo folder is the archive.
 
-## Daily output (2026-12-02 to 2026-12-16 only, superseded by STRATEGY v2)
+## Daily output (counts and times still apply; mix and CTA from STRATEGY v2)
 From 2026-12-02: 10 posts a day = 6 reels + 4 carousels, scheduled in the Cash Process (GHL) for the day after the last scheduled day.
 Times (UTC): reels 07:00, 10:00, 13:30, 15:00, 17:00, 20:00 | carousels 08:30, 12:00, 16:00, 18:30
 (Up to 2026-12-01 it was 5 reels + 3 carousels: reels 07:00, 11:00, 14:30, 17:00, 19:30 | carousels 09:00, 13:00, 18:00)
