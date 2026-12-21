@@ -1,0 +1,9 @@
+import subprocess,time
+ST="Native Gulf Arabic dialect (Saudi/Emirati colloquial, not Modern Standard). Young male content creator, energetic and confident. Speak FAST like a TikTok/Instagram reel voiceover: quick tempo, very short pauses, no dragging words."
+parts=[p.strip() for p in open("vo_all.txt").read().split('===')]
+for i,t in enumerate(parts,1):
+    for a in range(3):
+        r=subprocess.run(['python3','/home/claude/mohtawa-studio-media/pipeline/tts/cloud_tts.py',f'v{i}_24.wav',ST,t],capture_output=True,text=True)
+        print(i,a,r.returncode,(r.stdout+r.stderr).strip()[-300:],flush=True)
+        if r.returncode==0: break
+        time.sleep(60)
